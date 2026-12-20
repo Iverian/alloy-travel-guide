@@ -44,7 +44,6 @@ h4{font-size:1.56rem}
 :is(h2,h3,h4):is(.pen,.script){font-size:2rem}
 :is(.pen,.script) strong{font-weight:inherit}
 blockquote{margin:1.2em .6em 1.25em 1.15em;transform:rotate(-1.4deg);position:relative}
-blockquote:before{content:"✳";position:absolute;left:-1.24em;top:.05em;font-size:.85em}
 :target:not(body){background:#f2dda2;box-shadow:0 0 0 .14em #f2dda2}
 table{border-collapse:collapse;font-size:.94em}
 td,th{border-bottom:1px solid #ba905966;padding:.55em .35em;vertical-align:top;text-align:left}
