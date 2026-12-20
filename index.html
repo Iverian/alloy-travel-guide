@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Вольный город Сплавень — путеводитель</title>
 <link rel="stylesheet" href="guide.css?v=4">
-<script defer src="guide.js"></script>
+<script defer src="guide.js?v=2"></script>
 </head>
 <body id="start">
 <aside aria-label="Карта Сплавня">
@@ -3243,9 +3243,9 @@
 </aside>
 <main>
 <header>
-<button id="contents"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h15M2 19h20"/></svg>Оглавление</button>
+<button id="contents" aria-controls="chapters"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h15M2 19h20"/></svg>Оглавление</button>
 <button id="openMap"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17M15 5v17"/></svg>Карта</button>
-<a href="#section-53"><svg viewBox="0 0 24 24"><path d="M12 1L22 12 12 23 2 12Z M12 8L16 12 12 16 8 12Z"/></svg>Легенда<span>карты</span></a>
+<button id="legend" aria-controls="places"><svg viewBox="0 0 24 24"><path d="M12 1L22 12 12 23 2 12Z M12 8L16 12 12 16 8 12Z"/></svg>Легенда<span>карты</span></button>
 </header>
 <article><p>В <strong>Квинтэссенции</strong>, сфере элементального хаоса, среди огненных штормов, плазменных потоков и водоворотов стоит <strong>Вольный город Сплавень</strong>.</p>
 <p>Путешественнику, желающему за одно утро повидать всё Мироздание, рекомендуем позавтракать на одном из старых дворцовых балконов над <strong>Базарной площадью</strong>.</p>
@@ -3456,7 +3456,7 @@
 <p>О краже, нападении или мошенничестве сообщите в Стражу. Она подчиняется мэру, расследует преступления и исполняет решения судов.</p>
 <p>Обратиться в <strong>Городской суд</strong> вы вправе наравне с горожанами. Здесь разбирают споры и назначают наказания за преступления. Дела распределяют между судьями по жребию.</p>
 <p>Если вы считаете, что гильдия поступила с вами незаконно, её решение можно оспорить в Городском суде. Если гильдия откажется подчиниться суду, в дело вступит Стража.</p>
-<blockquote class="pen">«Да ты у любого судьи выиграешь». Это мне поверенный сказал. А потом мы с ним до четверга ждали. Я ему за каждый день платил.</blockquote>
+<blockquote class="pen">«Да ты у любого судьи выиграешь». Это мне поверенный сказал. А потом мы с ним до четвертня ждали. Я ему за каждый день платил.</blockquote>
 <p>Торговый спор можно передать на <strong>третейский суд</strong>. Стороны выбирают троих уважаемых горожан, которые не заинтересованы в исходе дела. Если проигравший откажется исполнить решение, вмешается Стража.</p>
 <h2 id="section-43">Гильдии</h2>
 <h3 id="section-44">Гильдия Энергетиков</h3>
@@ -3508,51 +3508,9 @@
 <p class="script">Я всё думала, куда их вписать. Купцы уже и имя себе выбрали — Вторая Корабельная Гильдия, а в Совете как было восемь кресел, так и осталось. В городских бумагах их до сих пор зовут <strong>Корабельным союзом</strong>. А Второй они назвались в память о тех корабелах с Верфей, что тоже когда-то просили себе девятое кресло.</p>
 <p class="script">Капитан уже подсчитывал, сколько сбережёт на портовых сборах, когда купцы достроят свои причалы.</p>
 <p class="script">Возчики рассказывали, как купцы неделями караулили Доровека у дверей Гильдии Перевозчиков. Всё хотели показать ему, где пройдёт грузовая ветка от причалов.</p>
-<p class="script">А вчера встречаю Доровека на Прищепках. Стоит у столовой со свёрнутым чертежом под мышкой. Спрашиваю его: «Кого ждём?» Оказывается, купцы ещё обедают.</p>
-<h2 id="section-53">Легенда карты</h2>
-<ol>
-<li><a href="#place-1">Базарная площадь и Зал правосудия</a></li>
-<li><a href="#place-2">Горн семи стихий</a></li>
-<li><a href="#place-3">Музей лошадиных богов</a></li>
-<li><a href="#place-4">Котловище</a></li>
-<li><a href="#place-5">Первый Круг</a></li>
-<li><a href="#place-6">Верхний Водопад</a></li>
-<li><a href="#place-7">Сад невесомости</a></li>
-<li><a href="#place-8">Старая печь</a></li>
-<li><a href="#place-9">Площадь Два Глотка</a></li>
-<li><a href="#place-10">Нижние сходы</a></li>
-<li><a href="#place-11">Исподки</a></li>
-<li><a href="#place-12">Сухой причал</a></li>
-<li><a href="#place-13">Каменная Дорога</a></li>
-<li><a href="#place-14">Ковровый рынок</a></li>
-<li><a href="#place-15">Крытый круг</a></li>
-<li><a href="#place-16">Большая лестница</a></li>
-<li><a href="#place-17">Окна на бурю</a></li>
-<li><a href="#place-18">Разборка</a></li>
-<li><a href="#place-19">Большой порт и Колодец на Кремне</a></li>
-<li><a href="#place-20">Оптовые дворы Распряжки</a></li>
-<li><a href="#place-21">Зал прибытия</a></li>
-<li><a href="#place-22">Новый причал</a></li>
-<li><a href="#place-23">Кладбище якорей</a></li>
-<li><a href="#place-24">Табличка Неугасимого</a></li>
-<li><a href="#place-25">Разгрузочная набережная Верфей</a></li>
-<li><a href="#place-26">Живые доки</a></li>
-<li><a href="#place-27">Девятые ворота</a></li>
-<li><a href="#place-28">Рубиновая Печь</a></li>
-<li><a href="#place-29">Огненные купальни</a></li>
-<li><a href="#place-30">Всемирный амбар</a></li>
-<li><a href="#place-31">Первая борозда</a></li>
-<li><a href="#place-32">Отчий дом</a></li>
-<li><a href="#place-33">Большой звериный рынок</a></li>
-<li><a href="#place-34">Перевёртыш</a></li>
-<li><a href="#place-35">Грифоний двор</a></li>
-<li><a href="#place-36">Усадьба Казимира Малека</a></li>
-<li><a href="#place-37">Променад</a></li>
-<li class="pen"><a href="#place-38">Бар «Потом снесут»</a></li>
-<li class="script"><a href="#place-39">Столовая на Уговоре</a></li>
-</ol></article>
+<p class="script">А вчера встречаю Доровека на Прищепках. Стоит у столовой со свёрнутым чертежом под мышкой. Спрашиваю его: «Кого ждём?» Оказывается, купцы ещё обедают.</p></article>
 </main>
-<dialog aria-label="Оглавление"><form method="dialog"><button aria-label="Закрыть">×</button>Оглавление</form><nav><a class="level2" href="#start">Вольный город Сплавень</a><a class="level2" href="#section-1">Город в центре Мироздания</a>
+<dialog id="chapters" aria-label="Оглавление"><form method="dialog"><button aria-label="Закрыть">×</button>Оглавление</form><nav><a class="level2" href="#start">Вольный город Сплавень</a><a class="level2" href="#section-1">Город в центре Мироздания</a>
 <a class="level3" href="#section-2">Как дать о себе знать</a>
 <a class="level3" href="#section-3">На чём ездить по городу</a>
 <a class="level3" href="#section-4">Как снять комнату</a>
@@ -3594,6 +3552,49 @@
 <a class="level3" href="#section-49">Гильдия Весов</a>
 <a class="level3" href="#section-50">Гильдия Лекарей</a>
 <a class="level3" href="#section-51">Гильдия Перевозчиков</a>
-<a class="level3" href="#section-52">Вторая Корабельная Гильдия</a>
-<a class="level2" href="#section-53">Легенда карты</a></nav></dialog>
+<a class="level3" href="#section-52">Вторая Корабельная Гильдия</a></nav></dialog>
+<dialog id="places" aria-label="Легенда карты">
+<form method="dialog"><button aria-label="Закрыть">×</button>Легенда карты</form>
+<ol>
+<li><a href="#place-1">Базарная площадь и Зал правосудия</a></li>
+<li><a href="#place-2">Горн семи стихий</a></li>
+<li><a href="#place-3">Музей лошадиных богов</a></li>
+<li><a href="#place-4">Котловище</a></li>
+<li><a href="#place-5">Первый Круг</a></li>
+<li><a href="#place-6">Верхний Водопад</a></li>
+<li><a href="#place-7">Сад невесомости</a></li>
+<li><a href="#place-8">Старая печь</a></li>
+<li><a href="#place-9">Площадь Два Глотка</a></li>
+<li><a href="#place-10">Нижние сходы</a></li>
+<li><a href="#place-11">Исподки</a></li>
+<li><a href="#place-12">Сухой причал</a></li>
+<li><a href="#place-13">Каменная Дорога</a></li>
+<li><a href="#place-14">Ковровый рынок</a></li>
+<li><a href="#place-15">Крытый круг</a></li>
+<li><a href="#place-16">Большая лестница</a></li>
+<li><a href="#place-17">Окна на бурю</a></li>
+<li><a href="#place-18">Разборка</a></li>
+<li><a href="#place-19">Большой порт и Колодец на Кремне</a></li>
+<li><a href="#place-20">Оптовые дворы Распряжки</a></li>
+<li><a href="#place-21">Зал прибытия</a></li>
+<li><a href="#place-22">Новый причал</a></li>
+<li><a href="#place-23">Кладбище якорей</a></li>
+<li><a href="#place-24">Табличка Неугасимого</a></li>
+<li><a href="#place-25">Разгрузочная набережная Верфей</a></li>
+<li><a href="#place-26">Живые доки</a></li>
+<li><a href="#place-27">Девятые ворота</a></li>
+<li><a href="#place-28">Рубиновая Печь</a></li>
+<li><a href="#place-29">Огненные купальни</a></li>
+<li><a href="#place-30">Всемирный амбар</a></li>
+<li><a href="#place-31">Первая борозда</a></li>
+<li><a href="#place-32">Отчий дом</a></li>
+<li><a href="#place-33">Большой звериный рынок</a></li>
+<li><a href="#place-34">Перевёртыш</a></li>
+<li><a href="#place-35">Грифоний двор</a></li>
+<li><a href="#place-36">Усадьба Казимира Малека</a></li>
+<li><a href="#place-37">Променад</a></li>
+<li class="pen"><a href="#place-38">Бар «Потом снесут»</a></li>
+<li class="script"><a href="#place-39">Столовая на Уговоре</a></li>
+</ol>
+</dialog>
 </body></html>

@@ -1,0 +1,209 @@
+"""Обновление текста путеводителя из Obsidian. Нужен Python 3.10+."""
+
+import re
+import sys
+from html import escape, unescape
+from pathlib import Path
+
+INDEX = Path(__file__).resolve().parents[1] / "index.html"
+HANDS = {"Тирс": "pen", "Ренна": "script", "Путеводитель": ""}
+WIKI = re.compile(r"\[\[([^\]]+)\]\]")
+# Форма названия в тексте по номеру ромба. Первый Круг описан до раздела о районах.
+PLACES = {
+    1: "Зала правосудия",
+    2: "Горна семи стихий",
+    3: "Музее лошадиных богов",
+    4: "Котловище",
+    5: "Первого Круга",
+    6: "Верхний Водопад",
+    7: "сад невесомости",
+    8: "Старой печи",
+    9: "площадь Два Глотка",
+    10: "Нижние сходы",
+    11: "Исподках",
+    12: "Сухой причал",
+    13: "Каменная Дорога",
+    14: "Ковровом рынке",
+    15: "Крытый круг",
+    16: "Большой лестнице",
+    17: "Окна на бурю",
+    18: "Разборку",
+    19: "Колодец",
+    20: "Распряжки",
+    21: "зал прибытия",
+    22: "Новом причале",
+    23: "Кладбище якорей",
+    24: "остров Неугасимый",
+    25: "Разгрузочную набережную",
+    26: "Живых доках",
+    27: "Девятых ворот",
+    28: "Рубиновую Печь",
+    29: "Огненные купальни",
+    30: "Всемирном амбаре",
+    31: "Первая борозда",
+    32: "Отчий дом",
+    33: "Большом зверином рынке",
+    34: "Перевёртыш",
+    35: "Грифоний двор",
+    36: "усадьбу Казимира Малека",
+    37: "Променад",
+    38: "Потом снесут",
+    39: "настоящая столовая",
+}
+
+
+def plain(line):
+    """Сохранить подписи ссылок в тексте, убрать отдельные строки навигации."""
+    if WIKI.search(line) and not WIKI.sub("", line).strip(" ·"):
+        return ""
+    return WIKI.sub(lambda m: m[1].split("|")[-1], line)
+
+
+def render(source, document):
+    old = document.split("<article>")[1].split("</article>")[0]
+    # Сохраняем адреса существующих глав даже при вставке новых разделов.
+    ids = {
+        unescape(title): key
+        for key, title in re.findall(
+            r'<h[234] id="section-(\d+)"[^>]*>(.*?)</h[234]>',
+            re.sub(r"</?span[^>]*>", "", old),
+        )
+    }
+    next_id = max(map(int, ids.values())) + 1
+    headings = {}
+    items = []
+    seen = set()
+    body, toc, legend = [], [], []
+    lines = [line.strip() for line in source.splitlines() if line.strip()]
+    author = chapter = ""
+    table = False
+
+    def inline(text):
+        text = escape(text)
+        for number, name in PLACES.items():
+            if number in seen or name not in text:
+                continue
+            if chapter != ("Город в центре Мироздания" if number == 5 else "Районы"):
+                continue
+            seen.add(number)
+            text = text.replace(name, f'<span id="place-{number}">{name}</span>', 1)
+        return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+
+    for i, raw in enumerate(lines):
+        if table and not raw.startswith("|"):
+            body.append("</table>")
+            table = False
+        if raw.startswith("<!--"):
+            match = re.fullmatch(r"<!-- Автор: (.+?) -->", raw)
+            if match:
+                author = HANDS[match[1]]
+            continue
+        if raw.startswith("|"):
+            if raw.startswith("| ---"):
+                continue
+            cells = re.split(r"(?<!\\)\|", raw[1:-1])
+            tag = "td" if table else "th"
+            if not table:
+                body.append("<table>")
+                table = True
+            values = [plain(c.strip().replace(r"\|", "|")) for c in cells]
+            row = "".join(f"<{tag}>{inline(value)}</{tag}>" for value in values)
+            body.append(f"<tr>{row}</tr>")
+            continue
+
+        line = plain(raw)
+        if not line:
+            continue
+        if match := re.fullmatch(r"(#{2,4}) (.+)", line):
+            level, title = len(match[1]), match[2]
+            if title in headings:
+                raise ValueError(f"Повторяется заголовок «{title}»")
+            if level == 2:
+                chapter = title
+                if chapter == "Легенда карты":
+                    continue
+            if title not in ids:
+                ids[title] = str(next_id)
+                next_id += 1
+            key = headings[title] = "section-" + ids[title]
+            byline = re.fullmatch(r"<!-- Автор: (.+?) -->", lines[i + 1])
+            if not byline:
+                raise ValueError(f"После заголовка «{title}» не указан автор")
+            hand = HANDS[byline[1]]
+            cls = f' class="{hand}"' if hand else ""
+            body.append(f'<h{level} id="{key}"{cls}>{inline(title)}</h{level}>')
+            if level < 4:
+                toc.append(f'<a class="level{level}" href="#{key}">{escape(title)}</a>')
+            continue
+
+        cls = f' class="{author}"' if author else ""
+        if chapter == "Легенда карты":
+            item = re.fullmatch(r"(\d+)\. (.+)", line)
+            if not item or int(item[1]) != len(legend) + 1:
+                raise ValueError(f"Проверьте нумерацию легенды у строки «{line}»")
+            legend.append(item[2])
+            items.append(
+                f'<li{cls}><a href="#place-{item[1]}">{escape(item[2])}</a></li>'
+            )
+        elif line == ">":
+            continue
+        elif line.startswith("> "):
+            text = inline(line[2:])
+            if i and lines[i - 1] == ">" and body[-1].endswith("</blockquote>"):
+                body[-1] = (
+                    body[-1].removesuffix("</blockquote>")
+                    + f"<br><br>{text}</blockquote>"
+                )
+            else:
+                body.append(f"<blockquote{cls}>{text}</blockquote>")
+        else:
+            body.append(f"<p{cls}>{inline(line)}</p>")
+
+    labels = re.findall(r'<a id="poi-\d+"[^>]* aria-label="([^"]+)"', document)
+    if legend != list(map(unescape, labels)) or len(legend) != len(PLACES):
+        raise ValueError("Легенда изменилась. Сверьте её с картой и списком PLACES.")
+    if missing := PLACES.keys() - seen:
+        names = ", ".join(f"{n}. {PLACES[n]}" for n in sorted(missing))
+        raise ValueError(
+            f"Не найдены упоминания ({names}). Проверьте PLACES в scripts/update.py."
+        )
+
+    def district(match):
+        title = unescape(match[1])
+        if title not in headings:
+            raise ValueError(f"В заметке нет раздела для района «{title}»")
+        return f'<a href="#{headings[title]}" aria-label="{match[1]}" class="area">'
+
+    document = re.sub(
+        r'<a href="#section-\d+" aria-label="([^"]+)" class="area">', district, document
+    )
+    before, rest = document.split("<article>")
+    document = (
+        before
+        + "<article>"
+        + "\n".join(body)
+        + "</article>"
+        + rest.split("</article>")[1]
+    )
+    before, rest = document.split("<ol>")
+    document = before + "<ol>\n" + "\n".join(items) + "\n</ol>" + rest.split("</ol>")[1]
+    start = '<nav><a class="level2" href="#start">Вольный город Сплавень</a>'
+    before, rest = document.split(start)
+    document = before + start + "\n".join(toc) + "</nav>" + rest.split("</nav>")[1]
+    targets = set(re.findall(r'id="([^"]+)"', document))
+    if broken := set(re.findall(r'href="#([^"]+)"', document)) - targets:
+        raise ValueError(f"Нет адресатов для ссылок {broken}")
+    return document
+
+
+if __name__ == "__main__":
+    try:
+        original = INDEX.read_text(encoding="utf-8")
+        updated = render(Path(sys.argv[1]).read_text(encoding="utf-8"), original)
+        if updated != original:
+            INDEX.write_text(updated, encoding="utf-8")
+            print("Путеводитель обновлён.")
+        else:
+            print("Текст уже совпадает с заметкой.")
+    except (OSError, ValueError, KeyError, IndexError) as error:
+        sys.exit(f"Не удалось обновить путеводитель. {error}")

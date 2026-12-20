@@ -1,6 +1,5 @@
 const el = id => document.getElementById(id)
 const map = el('map')
-const menu = document.querySelector('dialog')
 const body = document.body
 const view = map.viewBox.baseVal
 let zoom = 1, drag, moved = false
@@ -60,9 +59,12 @@ map.addEventListener('click', e => {
   if (moved && e.detail) { e.preventDefault(); return }
   if (e.target.closest('a')) full(false)
 })
-el('contents').onclick = () => menu.showModal()
-menu.onclick = e => {
-  if (e.target.closest('a') || e.target === menu) menu.close()
+for (const button of document.querySelectorAll('header [aria-controls]')) {
+  const panel = el(button.getAttribute('aria-controls'))
+  button.onclick = () => panel.showModal()
+  panel.onclick = e => {
+    if (e.target.closest('a') || e.target === panel) panel.close()
+  }
 }
 
 // Keep the point between the fingers stationary while zooming.
