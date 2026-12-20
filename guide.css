@@ -8,9 +8,9 @@ body:before{content:"";position:fixed;inset:0;z-index:10;pointer-events:none;opa
 button,a{color:inherit;font:inherit;cursor:pointer;background:none;text-decoration:none;padding:0;border:0}
 button:hover,a:hover,li::marker{color:var(--gold)}
 aside{position:sticky;top:0;height:100dvh;background:radial-gradient(ellipse at center,#fffbee,#f4e8cf);box-shadow:inset -16px 0 28px -22px #55391477;display:flex;flex-direction:column;align-items:center;padding:clamp(20px,4vh,58px) 2% 2.4vh}
-h1{text-align:center;text-transform:uppercase;letter-spacing:.065em;margin:0;font:600 min(6.45vw,9vh)/1 var(--display);letter-spacing:.065em}
+h1{text-align:center;text-transform:uppercase;letter-spacing:.065em;margin:0;font:600 min(5.4vw,7.5vh)/1 var(--display);letter-spacing:.065em}
 small{display:flex;align-items:center;gap:1em;font-size:max(.76rem,.215em);letter-spacing:.25em;color:var(--gold);margin-bottom:.55em}
-small:before,small:after,h2:before,h2:after{content:"";flex:1;height:3px;border-block:1px solid var(--rule)}
+small:before,small:after{content:"";flex:1;height:3px;border-block:1px solid var(--rule)}
 .viewport{flex:1;min-height:0;width:100%;overflow:hidden;position:relative}
 #map{display:block;width:100%;height:100%;user-select:none;touch-action:pinch-zoom pan-y}
 #map a{pointer-events:all}
@@ -34,14 +34,12 @@ header span{margin-left:-.39rem}
 article{margin:2.1rem auto 6rem;max-width:64ch}
 p{margin:0 0 .85em}
 article>p:first-child:first-letter{float:left;font:600 4.65em/.76 var(--display);padding:.015em .09em 0 0;color:var(--gold)}
-h2,h3,h4,form{font:600 2.2rem/1.07 var(--display);margin:1.35em 0 .65em;text-wrap:balance}
-h2{display:flex;align-items:center;text-align:center;gap:.45em;justify-content:center}
-h2:before,h2:after{min-width:7%}
-h3{font-size:1.85rem;color:var(--gold)}
-h4{font-size:1.56rem}
+h2,h3,h4,form{font:600 1.7rem/1.14 var(--display);margin:1.15em 0 .48em;text-wrap:balance}
+h3{font-size:1.47rem;color:var(--gold)}
+h4{font-size:1.32rem}
 .pen,.script{color:#214380;font:500 1.65rem/1.21 Caveat,cursive}
 .script{font:400 1.45rem/1.34 "Marck Script",cursive}
-:is(h2,h3,h4):is(.pen,.script){font-size:2rem}
+:is(h2,h3,h4):is(.pen,.script){font-size:1.8rem}
 article strong{font-weight:inherit}
 blockquote{margin:1.2em .6em 1.25em 1.15em;transform:rotate(-1.4deg);position:relative}
 :target:not(body){background:#f2dda2;box-shadow:0 0 0 .14em #f2dda2}
@@ -52,22 +50,26 @@ ol{padding-left:2em}
 li{padding:.25rem}
 dialog{background:var(--paper);border:1px solid var(--rule);color:var(--ink);width:min(92vw,480px);max-height:86dvh;padding:0 1.5rem 1.5rem;overscroll-behavior:contain}
 dialog::backdrop{background:#16162877}
-form{position:sticky;top:0;background:var(--paper);padding:1rem 0;margin:0;border-bottom:1px solid var(--rule);font-size:1.8rem}
+form{position:sticky;top:0;background:var(--paper);padding:1rem 0;margin:0;border-bottom:1px solid var(--rule);font-size:1.55rem}
 form button{float:right;width:40px}
 nav a{display:block;padding:.36em 0}
 .level2{font:600 1.4rem var(--display);color:var(--gold);margin-top:.45rem}
 .level3{padding-left:1rem;font-size:1.1rem}
 @media(max-width:850px){
+ :root{scroll-padding-top:4.65rem}
  body{display:block;font-size:1.135rem}
  aside{position:relative;height:min(128vw,74dvh);padding:1.6rem 2% .65rem;box-shadow:inset 0 -12px 24px -24px #55391477}
- h1{font-size:min(12vw,8vh)}
+ h1{font-size:min(10.5vw,7vh)}
  main{padding:0 5.3%;max-width:700px}
  header{font-size:1rem;padding:.45rem 0}
  header>*{gap:.35rem}
  header svg{width:17px}
  header span{display:none}
  #openMap{display:flex}
- h2{font-size:1.85rem}
+ h2{font-size:1.55rem}
+ h3{font-size:1.38rem}
+ h4{font-size:1.25rem}
+ :is(h2,h3,h4):is(.pen,.script){font-size:1.68rem}
  article{margin-top:1.5rem}
  .pen{font-size:1.55rem}
  .script{font-size:1.35rem}
