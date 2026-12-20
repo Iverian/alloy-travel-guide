@@ -1,16 +1,15 @@
 @font-face{font-family:"Cormorant SC";src:url(fonts/display.ttf);font-weight:600;font-display:swap}
 @font-face{font-family:Caveat;src:url(fonts/pen.ttf);font-weight:400 700;font-display:swap}
 @font-face{font-family:"Marck Script";src:url(fonts/script.ttf);font-display:swap}
-:root{--ink:#252a44;--gold:#995822;--rule:#ba9059;--paper:#fcf7e9;--display:"Cormorant SC",Georgia,serif;scroll-padding-top:6rem;color:var(--ink);background:var(--paper)}
+:root{--ink:#252724;--rule:#85867d;--paper:#efeee5;--display:"Cormorant SC",Georgia,serif;scroll-padding-top:6rem;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box}
-body{margin:0;display:grid;grid-template-columns:48% 52%;font:1.215rem/1.54 Georgia,"Times New Roman",serif}
+body{margin:0;display:grid;grid-template-columns:48% 52%;font:1.18rem/1.46 Georgia,"Times New Roman",serif}
 body:before{content:"";position:fixed;inset:0;z-index:10;pointer-events:none;opacity:.055;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
 button,a{color:inherit;font:inherit;cursor:pointer;background:none;text-decoration:none;padding:0;border:0}
-button:hover,a:hover,li::marker{color:var(--gold)}
-aside{position:sticky;top:0;height:100dvh;background:radial-gradient(ellipse at center,#fffbee,#f4e8cf);box-shadow:inset -16px 0 28px -22px #55391477;display:flex;flex-direction:column;align-items:center;padding:clamp(20px,4vh,58px) 2% 2.4vh}
-h1{text-align:center;text-transform:uppercase;letter-spacing:.065em;margin:0;font:600 min(5.4vw,7.5vh)/1 var(--display);letter-spacing:.065em}
-small{display:flex;align-items:center;gap:1em;font-size:max(.76rem,.215em);letter-spacing:.25em;color:var(--gold);margin-bottom:.55em}
-small:before,small:after{content:"";flex:1;height:3px;border-block:1px solid var(--rule)}
+button:hover,a:hover{color:#214380}
+aside{position:sticky;top:0;height:100dvh;background:var(--paper);border-right:1px solid #25272430;display:flex;flex-direction:column;align-items:center;padding:clamp(20px,4vh,58px) 2% 2.4vh}
+h1{text-align:center;text-transform:uppercase;margin:0;font:600 min(5.4vw,7.5vh)/1 var(--display);letter-spacing:.035em}
+small{display:block;font:normal .9rem Georgia,serif;letter-spacing:.12em;margin-bottom:.2em}
 .viewport{flex:1;min-height:0;width:100%;overflow:hidden;position:relative}
 #map{display:block;width:100%;height:100%;user-select:none;touch-action:pinch-zoom pan-y}
 #map a{pointer-events:all}
@@ -27,25 +26,25 @@ button svg,header svg{width:20px;height:20px;fill:none;stroke:currentColor;strok
 .full h1,.full #expand svg,#openMap{display:none}
 .full #expand:after{content:"×";font-size:2rem}
 main{width:100%;min-width:0;padding:0 clamp(32px,5.25vw,120px);max-width:920px;margin:auto;margin-top:0}
-header{position:sticky;top:0;z-index:2;justify-content:space-between;background:var(--paper);padding:1.25rem 0 1rem;border-bottom:3px double var(--rule);font:600 1.14rem var(--display);letter-spacing:.04em}
+header{position:sticky;top:0;z-index:2;justify-content:space-between;background:var(--paper);padding:1rem 0 .7rem;border-bottom:1px solid var(--rule);font:normal 1.05rem Georgia,serif}
 header>*{gap:.65rem;min-height:40px;letter-spacing:inherit}
-header svg{color:var(--gold)}
 header span{margin-left:-.39rem}
-article{margin:2.1rem auto 6rem;max-width:64ch}
-p{margin:0 0 .85em}
-article>p:first-child:first-letter{float:left;font:600 4.65em/.76 var(--display);padding:.015em .09em 0 0;color:var(--gold)}
-h2,h3,h4,form{font:600 1.7rem/1.14 var(--display);margin:1.15em 0 .48em;text-wrap:balance}
-h3{font-size:1.47rem;color:var(--gold)}
-h4{font-size:1.32rem}
+article{margin:1.4rem auto 6rem;max-width:64ch}
+p{margin:0 0 .35em}
+p:not([class])+p:not([class]){text-indent:1.2em}
+p:is(.script,.pen){margin-bottom:.75em}
+h2,h3,h4,form{font:bold 1.53rem/1.18 Georgia,serif;margin:1.15em 0 .48em;text-wrap:balance}
+h3{font-size:1.32rem}
+h4{font:italic 1.25rem Georgia,serif}
 .pen,.script{color:#214380;font:500 1.65rem/1.21 Caveat,cursive}
 .script{font:400 1.45rem/1.34 "Marck Script",cursive}
 :is(h2,h3,h4):is(.pen,.script){font-size:1.8rem}
 article strong{font-weight:inherit}
-blockquote{margin:1.2em .6em 1.25em 1.15em;transform:rotate(-1.4deg);position:relative}
+blockquote{margin:.85em .6em .95em 1.15em;transform:rotate(-1.4deg);position:relative}
 :target:not(body){background:#f2dda2;box-shadow:0 0 0 .14em #f2dda2}
 table{border-collapse:collapse;font-size:.94em}
-td,th{border-bottom:1px solid #ba905966;padding:.55em .35em;vertical-align:top;text-align:left}
-th:first-child,td:first-child{color:var(--gold);text-align:center}
+td,th{border-bottom:1px solid #85867d66;padding:.55em .35em;vertical-align:top;text-align:left}
+th:first-child,td:first-child{color:var(--ink);text-align:center}
 ol{padding-left:2em}
 li{padding:.25rem}
 dialog{background:var(--paper);border:1px solid var(--rule);color:var(--ink);width:min(92vw,480px);max-height:86dvh;padding:0 1.5rem 1.5rem;overscroll-behavior:contain}
@@ -53,12 +52,12 @@ dialog::backdrop{background:#16162877}
 form{position:sticky;top:0;background:var(--paper);padding:1rem 0;margin:0;border-bottom:1px solid var(--rule);font-size:1.55rem}
 form button{float:right;width:40px}
 nav a{display:block;padding:.36em 0}
-.level2{font:600 1.4rem var(--display);color:var(--gold);margin-top:.45rem}
+.level2{font:bold 1.15rem Georgia,serif;margin-top:.45rem}
 .level3{padding-left:1rem;font-size:1.1rem}
 @media(max-width:850px){
  :root{scroll-padding-top:4.65rem}
  body{display:block;font-size:1.135rem}
- aside{position:relative;height:min(128vw,74dvh);padding:1.6rem 2% .65rem;box-shadow:inset 0 -12px 24px -24px #55391477}
+ aside{position:relative;height:min(128vw,74dvh);padding:1.6rem 2% .65rem;border:0;border-bottom:1px solid var(--rule)}
  h1{font-size:min(10.5vw,7vh)}
  main{padding:0 5.3%;max-width:700px}
  header{font-size:1rem;padding:.45rem 0}
@@ -66,9 +65,9 @@ nav a{display:block;padding:.36em 0}
  header svg{width:17px}
  header span{display:none}
  #openMap{display:flex}
- h2{font-size:1.55rem}
- h3{font-size:1.38rem}
- h4{font-size:1.25rem}
+ h2{font-size:1.42rem}
+ h3{font-size:1.25rem}
+ h4{font-size:1.18rem}
  :is(h2,h3,h4):is(.pen,.script){font-size:1.68rem}
  article{margin-top:1.5rem}
  .pen{font-size:1.55rem}
