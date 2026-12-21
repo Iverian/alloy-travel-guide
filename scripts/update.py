@@ -60,6 +60,11 @@ def plain(line):
 
 
 def render(source, document):
+    # Свойства Obsidian остаются в хранилище.
+    if source.startswith("---\n"):
+        _, end, source = source[4:].partition("\n---\n")
+        if not end:
+            raise ValueError("Не закрыт блок свойств Obsidian")
     old = document.split("<article>")[1].split("</article>")[0]
     # Сохраняем адреса существующих глав даже при вставке новых разделов.
     ids = {
