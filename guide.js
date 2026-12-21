@@ -4,6 +4,12 @@ const body = document.body
 const view = map.viewBox.baseVal
 let zoom = 1, drag, moved = false
 
+const islands = el('toggle-islands')
+islands.onclick = () => {
+  const visible = map.classList.toggle('show-islands')
+  islands.setAttribute('aria-pressed', String(visible))
+}
+
 function place(x, y) {
   view.x = Math.min(732 - view.width, Math.max(0, x))
   view.y = Math.min(985 - view.height, Math.max(95, y))

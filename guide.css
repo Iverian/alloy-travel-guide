@@ -12,6 +12,11 @@ h1{text-align:center;text-transform:uppercase;margin:0;font:600 min(5.4vw,7.5vh)
 small{display:block;font:normal .9rem Georgia,serif;letter-spacing:.12em;margin-bottom:.2em}
 .viewport{flex:1;min-height:0;width:100%;overflow:hidden;position:relative}
 #map{display:block;width:100%;height:100%;user-select:none;touch-action:pinch-zoom pan-y}
+#islands{display:none;pointer-events:none}
+#map.show-islands #islands{display:inline}
+.show-islands #printed-map{opacity:.49}
+.show-islands #district-names{opacity:.55}
+.show-islands #places-of-interest a:not(:hover,:focus){opacity:.62}
 #map a{pointer-events:all}
 #district-fills a:is(:hover,:focus) path,#district-fills a:is(:hover,:focus) polygon{fill:#b36a2233}
 #district-names a:is(:hover,:focus),#places-of-interest a:is(:hover,:focus) path{fill:#a94219}
@@ -19,7 +24,11 @@ small{display:block;font:normal .9rem Georgia,serif;letter-spacing:.12em;margin-
 .tools{gap:4px;font:1rem Georgia,serif}
 .tools button{min-width:42px;height:42px;font-size:1.65rem;display:grid;place-items:center}
 #reset{font-size:.98rem;min-width:56px;border-inline:1px solid var(--rule);height:22px}
+#toggle-islands{display:flex;gap:5px;margin-right:10px;font:500 1.35rem Caveat,cursive}
+#toggle-islands[aria-pressed=true]{color:#214380}
+#toggle-islands[aria-pressed=false] .check{display:none}
 #expand{margin-left:14px}
+@media(max-width:365px){#expand,#toggle-islands{margin:0}.tools{gap:1px}}
 button svg,header svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
 .full{overflow:hidden}
 .full aside{position:fixed;inset:0;z-index:5;height:100dvh;padding-top:1vh}
