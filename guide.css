@@ -96,3 +96,6 @@ nav a{display:block;padding:.36em 0}
 .guide-info p:last-child{margin-bottom:0}
 .questions{margin:.5em 0;padding-left:1.5em}
 .questions li{padding:.12em 0}
+.district-mention:hover{background:#f2dda2;color:var(--ink);border-radius:.12em}
+#district-fills a.mentioned :is(path,polygon){fill:#e58a245e;stroke:#a94219;stroke-width:1.6;vector-effect:non-scaling-stroke}
+#map a.mentioned text,#map a.mentioned tspan{fill:#953511}

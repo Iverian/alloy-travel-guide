@@ -96,3 +96,66 @@ map.addEventListener('touchmove', e => {
   pinch = fingers(e.touches)
 }, {passive:false})
 map.ontouchcancel = map.ontouchend = () => { pinch = null }
+
+// Match district names in prose without changing links, the legend or the SVG.
+const districtForms = {
+  'Старый Сплавень': 'Стар(?:ый|ого|ому|ым|ом) Сплав(?:ень|ня|ню|нем|не)|Стар(?:ый|ого|ому|ым|ом) город(?:а|у|ом|е)?',
+  'Городской парк «Живые сады»': '(?:Городской парк «)?Жив(?:ые|ых|ым|ыми) сад(?:ы|ов|ам|ами|ах)»?',
+  'Скудельная слобода': 'Скудельн(?:ая|ой|ую) слобод(?:а|ы|е|у|ой)|Скудельник(?:и|ов|ам|ами|ах)|Черепк(?:и|ов|ам|ами|ах)',
+  'Сухая гавань': 'Сух(?:ая|ой|ую) гаван(?:ь|и|ью)|Исподк(?:и|ов|ам|ами|ах)',
+  'Пёстрый Стан': 'П[ёе]стр(?:ый|ого|ому|ым|ом) Стан(?:а|у|ом|е)?|Линялк[аиуе]',
+  'Громовище': 'Громовищ(?:е|а|у|ем)|Громы|Шумка',
+  'Тавра': 'Тавр(?:а|ы|е|у|ой)|Барахолк[аиуе]',
+  'Синекамень': 'Синекам(?:ень|ня|ню|не|нем)|Больш(?:ой|ого|ому|им|ом) порт(?:а|у|ом|е)?',
+  'Неугасимый': 'Неугасим(?:ый|ого|ому|ым|ом)|Верф(?:и|ей|ям|ями|ях)',
+  'Саламандра': 'Саламандр(?:а|ы|е|у|ой)|Жаров(?:ни|ен|ням|нями|нях)',
+  'Агрополис': 'Агрополис(?:а|у|ом|е)?|Агро',
+  'Туз и Сын': 'Туз(?:а|у|ом|е)? и Сын(?:а|у|ом|е)?|Выпас(?:а|у|ом|е)?',
+  'Берег Альмакура': 'Берег(?:а|у|ом|е)?(?: Альмакура)?',
+  'Поцелуй бездны': 'Поцелу(?:й|я|ю|ем|е) бездны|Червив(?:ый|ого|ому|ым|ом)',
+  'Горизонт': 'Горизонт(?:а|у|ом|е)?|Нов(?:ый|ого|ому|ым|ом) порт(?:а|у|ом|е)?|Прищеп(?:ки|ок|кам|ками|ках)'
+}
+
+const districts = [...map.querySelectorAll('#district-fills .area')].map(area => {
+  const name = area.getAttribute('aria-label')
+  const label = map.querySelector('a.area:not(#district-fills a)[href="' + area.getAttribute('href') + '"]')
+  return {area, label, pattern: districtForms[name] || name}
+})
+const names = districts.map(d => '(' + d.pattern + ')').join('|')
+const mentions = new RegExp('(?<![\\p{L}\\p{N}-])(?:' + names + ')(?![\\p{L}\\p{N}-])', 'gu')
+for (const root of document.querySelectorAll('article, #chapters nav, #places ol')) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+  const nodes = []
+  while (walker.nextNode()) nodes.push(walker.currentNode)
+  for (const node of nodes) {
+    const text = node.data
+    let pos = 0
+    const fragment = document.createDocumentFragment()
+    for (const match of text.matchAll(mentions)) {
+      const index = match.index
+      if (match[0].startsWith('Синекам') && /Дарзок[а-я]* $/.test(text.slice(0,index))) continue
+      if (match[0].startsWith('Поцелу') && text[index-1] === '«') continue
+      const span = document.createElement('span')
+      span.className = 'district-mention'
+      span.textContent = match[0]
+      const district = districts[match.slice(1).findIndex(Boolean)]
+      const highlight = active => {
+        district.area.classList.toggle('mentioned', active)
+        district.label?.classList.toggle('mentioned', active)
+      }
+      span.onpointerenter = () => highlight(true)
+      span.onpointerleave = () => highlight(false)
+      fragment.append(text.slice(pos,index), span)
+      pos = index + match[0].length
+    }
+    if (pos) {
+      fragment.append(text.slice(pos))
+      node.replaceWith(fragment)
+    }
+  }
+}
+for (const panel of document.querySelectorAll('dialog')) {
+  panel.addEventListener('close', () => {
+    for (const part of map.querySelectorAll('.mentioned')) part.classList.remove('mentioned')
+  })
+}
