@@ -59,7 +59,60 @@ def plain(line):
     return WIKI.sub(lambda m: m[1].split("|")[-1], line)
 
 
-def render(source, document):
+APPENDICES = (
+    ("wealth", "Что тебе по карману в Сплавне", "Тирс"),
+    ("renown", "Кто тебя знает в Сплавне", "Ренна"),
+)
+
+
+def appendices(folder, body, toc):
+    def markup(text):
+        return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escape(text))
+
+    for number, (key, title, author) in enumerate(APPENDICES, 1):
+        note = (folder / f"{title}.md").read_text(encoding="utf-8")
+        props, end, content = note.partition("\n---\n")
+        if not end or "доступ: игроки" not in props.splitlines():
+            raise ValueError(f"Проверьте доступ к раздатке «{title}»")
+        hand = HANDS[author]
+        label = f"Приложение {number}. {title}"
+        toc.append(f'<a class="level2" href="#{key}">{label}</a>')
+        body.append(f'<h2 id="{key}" class="appendix">{label}</h2>')
+        section = 0
+        for block in re.split(r"\n\s*\n", content.strip()):
+            if block.startswith("*Приложение к [[Путеводитель по Сплавню"):
+                continue
+            if "[[" in block or "<!--" in block:
+                raise ValueError(f"Проверьте ссылки и комментарии в «{title}»")
+            if block.startswith("> [!info]"):
+                body.append('<div class="guide-info">')
+                listing = False
+                for line in block.splitlines()[1:]:
+                    text = line.removeprefix(">").strip()
+                    item = re.fullmatch(r"\d+\. (.*)", text)
+                    if item and not listing:
+                        body.append('<ol class="questions">')
+                    if listing and not item:
+                        body.append("</ol>")
+                    listing = bool(item)
+                    if item:
+                        body.append(f"<li>{markup(item[1])}</li>")
+                    elif text:
+                        body.append(f"<p>{markup(text)}</p>")
+                if listing:
+                    body.append("</ol>")
+                body.append("</div>")
+            elif block.startswith("## "):
+                section += 1
+                anchor = f"{key}-{section}"
+                name = escape(block[3:])
+                toc.append(f'<a class="level3" href="#{anchor}">{name}</a>')
+                body.append(f'<h3 id="{anchor}" class="{hand}">{name}</h3>')
+            else:
+                body.append(f'<p class="{hand}">{markup(block)}</p>')
+
+
+def render(source, document, folder):
     # Свойства Obsidian остаются в хранилище.
     if source.startswith("---\n"):
         _, end, source = source[4:].partition("\n---\n")
@@ -182,6 +235,7 @@ def render(source, document):
     document = re.sub(
         r'<a href="#section-\d+" aria-label="([^"]+)" class="area">', district, document
     )
+    appendices(folder, body, toc)
     before, rest = document.split("<article>")
     document = (
         before
@@ -191,7 +245,7 @@ def render(source, document):
         + rest.split("</article>")[1]
     )
     before, rest = document.split("<ol>")
-    document = before + "<ol>\n" + "\n".join(items) + "\n</ol>" + rest.split("</ol>")[1]
+    document = before + "<ol>\n" + "\n".join(items) + "\n</ol>" + rest.split("</ol>", 1)[1]
     start = '<nav><a class="level2" href="#start">Вольный город Сплавень</a>'
     before, rest = document.split(start)
     document = before + start + "\n".join(toc) + "</nav>" + rest.split("</nav>")[1]
@@ -204,7 +258,8 @@ def render(source, document):
 if __name__ == "__main__":
     try:
         original = INDEX.read_text(encoding="utf-8")
-        updated = render(Path(sys.argv[1]).read_text(encoding="utf-8"), original)
+        note = Path(sys.argv[1])
+        updated = render(note.read_text(encoding="utf-8"), original, note.parent / "Раздатки")
         if updated != original:
             INDEX.write_text(updated, encoding="utf-8")
             print("Путеводитель обновлён.")

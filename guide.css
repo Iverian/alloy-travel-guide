@@ -89,3 +89,10 @@ nav a{display:block;padding:.36em 0}
   aside{height:min(148vw,78dvh)}
   .full main{padding-top:min(148vw,78dvh)}
 }
+.appendix{border-top:3px double var(--rule);padding-top:1.2em;margin-top:2.5em}
+.guide-info{margin:1em 0 1.6em;padding:.9em 1.1em;background:#2143800a;border-left:3px solid #214380;font-size:.96em}
+.guide-info strong{font-weight:bold}
+.guide-info p+p{text-indent:0;margin-top:.6em}
+.guide-info p:last-child{margin-bottom:0}
+.questions{margin:.5em 0;padding-left:1.5em}
+.questions li{padding:.12em 0}
