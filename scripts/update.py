@@ -62,9 +62,10 @@ def plain(line):
 APPENDICES = (
     ("wealth", "Что тебе по карману в Сплавне", "Тирс"),
     ("renown", "Кто тебя знает в Сплавне", "Ренна"),
-    ("careers", "Карьеры в Сплавне", None),
-    ("names", "Имена для игроков", None),
     ("cultures", "Архетипичные культуры Сплавня", None),
+    ("careers", "Карьеры в Сплавне", None),
+    ("loss", "Что у тебя отняли", None),
+    ("names", "Имена для игроков", None),
 )
 
 
@@ -76,6 +77,9 @@ def player_pages(content, key, headings, body, toc):
 
     def link(match):
         target, _, label = match[1].partition("|")
+        for anchor, note, _ in APPENDICES:
+            if target == note:
+                return f'<a href="#{anchor}">{label or note}</a>'
         page, _, title = target.partition("#")
         anchors = sections if not page else headings
         if page not in ("", "Путеводитель по Сплавню") or title not in anchors:
@@ -98,7 +102,7 @@ def player_pages(content, key, headings, body, toc):
                 if i == 0:
                     headers = cells
                     row = "".join(f'<th scope="col">{inline(c)}</th>' for c in cells)
-                elif key == "cultures":
+                elif key in ("cultures", "loss"):
                     row = "".join(
                         f'<td data-label="{escape(label)}">{inline(c)}</td>'
                         for label, c in zip(headers, cells, strict=True)
@@ -107,6 +111,14 @@ def player_pages(content, key, headings, body, toc):
                     row = "".join(f"<td>{inline(c)}</td>" for c in cells)
                 body.append(f"<tr>{row}</tr>")
             body.append("</table></div>")
+        elif lines[0] == "> [!info]":
+            body.append('<ol class="guide-info questions">')
+            for line in lines[1:]:
+                question = re.fullmatch(r"> \d+\. (.+)", line)
+                if not question:
+                    raise ValueError(f"Проверьте вопрос: {line}")
+                body.append(f"<li>{inline(question[1])}</li>")
+            body.append("</ol>")
         elif block.startswith(("- ", "1. ")):
             ordered = block.startswith("1. ")
             tag = "ol" if ordered else "ul"

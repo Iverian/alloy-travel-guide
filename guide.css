@@ -115,13 +115,13 @@ nav summary::after{content:"";flex:none;width:.48em;height:.48em;margin:0 16px 0
 nav details[open]>summary::after{transform:rotate(45deg)}
 nav summary:hover{color:#214380}
 nav details .level3{border-left:1px solid var(--rule);margin-left:.3em}
-.cultures{container-type:inline-size}
-.cultures :is(td,th):first-child{text-align:left;font-weight:bold}
+:is(.cultures,.loss){container-type:inline-size}
+:is(.cultures,.loss) :is(td,th):first-child{text-align:left;font-weight:bold}
 @container (max-width: 610px){
-  .cultures :is(table,tr,td){display:block}
-  .cultures tr:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-  .cultures tr{padding:.65em;border-bottom:1px solid var(--rule)}
-  .cultures td{padding:.12em 0;border:0}
-  .cultures td:first-child{margin-bottom:.25em}
-  .cultures td:not(:first-child)::before{content:attr(data-label) " · ";color:#214380;font-style:italic}
+  :is(.cultures,.loss) :is(table,tr,td){display:block}
+  :is(.cultures,.loss) tr:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  :is(.cultures,.loss) tr{padding:.65em;border-bottom:1px solid var(--rule)}
+  :is(.cultures,.loss) td{padding:.12em 0;border:0}
+  :is(.cultures,.loss) td:first-child{margin-bottom:.25em}
+  :is(.cultures,.loss) td:not(:first-child)::before{content:attr(data-label) " · ";color:#214380;font-style:italic}
 }
