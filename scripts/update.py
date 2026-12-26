@@ -65,11 +65,20 @@ APPENDICES = (
     ("cultures", "Архетипичные культуры Сплавня", None),
     ("careers", "Карьеры в Сплавне", None),
     ("loss", "Что у тебя отняли", None),
+    ("abilities-and-weapons", "Способности и оружие", None),
     ("names", "Имена для игроков", None),
 )
 
 
-def player_pages(content, key, headings, body, toc):
+PARTS = {
+    "abilities-and-weapons": (
+        ("abilities", "Как ты использовал свои способности в Сплавне", "Способности классов"),
+        ("weapons", "Оружие Сплавня", "Оружие Сплавня"),
+    )
+}
+
+
+def player_pages(content, key, headings, body, toc, level=3):
     sections = {
         title: f"{key}-{n}"
         for n, title in enumerate(re.findall(r"^## (.+)$", content, re.M), 1)
@@ -136,7 +145,7 @@ def player_pages(content, key, headings, body, toc):
                     title = line[3:]
                     anchor = sections[title]
                     toc.append(f'<a class="level3" href="#{anchor}">{escape(title)}</a>')
-                    body.append(f'<h3 id="{anchor}">{escape(title)}</h3>')
+                    body.append(f'<h{level} id="{anchor}">{escape(title)}</h{level}>')
                 elif line.startswith("### "):
                     body.append(f"<h4>{escape(line[4:])}</h4>")
                 elif re.fullmatch(r"\*[^*]+\*", line):
@@ -150,16 +159,27 @@ def appendices(folder, body, toc, headings):
     def markup(text):
         return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escape(text))
 
-    for number, (key, title, author) in enumerate(APPENDICES, 1):
+    def read_handout(title):
         note = (folder / f"{title}.md").read_text(encoding="utf-8")
         props, end, content = note.partition("\n---\n")
         if not end or "доступ: игроки" not in props.splitlines():
             raise ValueError(f"Проверьте доступ к раздатке «{title}»")
+        return content
+
+    for number, (key, title, author) in enumerate(APPENDICES, 1):
         label = f"Приложение {number}. {title}"
         toc.append(
             f'<details><summary class="level2"><a href="#{key}">{label}</a></summary>'
         )
         body.append(f'<h2 id="{key}" class="appendix">{label}</h2>')
+        if key in PARTS:
+            for part, source, subtitle in PARTS[key]:
+                toc.append(f'<a class="level3" href="#{part}"><b>{subtitle}</b></a>')
+                body.append(f'<h3 id="{part}">{subtitle}</h3>')
+                player_pages(read_handout(source), part, headings, body, toc, level=4)
+            toc.append("</details>")
+            continue
+        content = read_handout(title)
         if author is None:
             player_pages(content, key, headings, body, toc)
             toc.append("</details>")
