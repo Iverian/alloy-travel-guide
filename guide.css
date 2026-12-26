@@ -99,3 +99,12 @@ nav a{display:block;padding:.36em 0}
 .district-mention:hover{background:#f2dda2;color:var(--ink);border-radius:.12em}
 #district-fills a.mentioned :is(path,polygon){fill:#e58a245e;stroke:#a94219;stroke-width:1.6;vector-effect:non-scaling-stroke}
 #map a.mentioned text,#map a.mentioned tspan{fill:#953511}
+.handout a{color:#214380;text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px}
+.handout strong{font-weight:bold}
+.handout .original-name{margin:-.5em 0 .65em;color:#545950;font-size:.9em}
+.handout ul,.handout ol{padding-left:1.55em}
+.handout .questions{margin:1em 0;padding:.65em 1em .65em 1.8em}
+.name-table{overflow-x:auto;margin:.6em 0 1.2em}
+.name-table table{width:100%}
+.name-table tr:nth-child(even){background:#21438008}
+@media(max-width:550px){.name-table table{font-size:.87em}.name-table :is(td,th){padding:.45em .25em}}

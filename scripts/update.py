@@ -62,10 +62,72 @@ def plain(line):
 APPENDICES = (
     ("wealth", "Что тебе по карману в Сплавне", "Тирс"),
     ("renown", "Кто тебя знает в Сплавне", "Ренна"),
+    ("careers", "Карьеры в Сплавне", None),
+    ("names", "Имена для игроков", None),
 )
 
 
-def appendices(folder, body, toc):
+def player_pages(content, key, headings, body, toc):
+    sections = {
+        title: f"{key}-{n}"
+        for n, title in enumerate(re.findall(r"^## (.+)$", content, re.M), 1)
+    }
+
+    def link(match):
+        target, _, label = match[1].partition("|")
+        page, _, title = target.partition("#")
+        anchors = sections if not page else headings
+        if page not in ("", "Путеводитель по Сплавню") or title not in anchors:
+            raise ValueError(f"Неизвестная ссылка в раздатке: {target}")
+        return f'<a href="#{anchors[title]}">{label or title}</a>'
+
+    def inline(text):
+        text = WIKI.sub(link, escape(text))
+        return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+
+    body.append(f'<div class="handout {key}">')
+    if key == "names":
+        body.append('<p>' + ' · '.join(
+            f'<a href="#{anchor}">{escape(title)}</a>' for title, anchor in sections.items()
+        ) + '</p>')
+    for block in re.split(r"\n\s*\n", content.strip()):
+        lines = block.splitlines()
+        if block.startswith("|"):
+            body.append('<div class="name-table"><table>')
+            for i, line in enumerate(lines):
+                if i == 1:
+                    continue
+                tag = 'th scope="col"' if i == 0 else "td"
+                cells = [inline(c.strip()) for c in line.strip("|").split("|")]
+                row = "".join(f"<{tag}>{c}</{tag[:2]}>" for c in cells)
+                body.append(f"<tr>{row}</tr>")
+            body.append("</table></div>")
+        elif block.startswith(("- ", "1. ")):
+            ordered = block.startswith("1. ")
+            tag = "ol" if ordered else "ul"
+            questions = not ordered and all(line.endswith("?") for line in lines)
+            cls = ' class="guide-info questions"' if questions else ""
+            body.append(f"<{tag}{cls}>")
+            for line in lines:
+                body.append(f"<li>{inline(line.split(' ', 1)[1])}</li>")
+            body.append(f"</{tag}>")
+        else:
+            for line in lines:
+                if line.startswith("## "):
+                    title = line[3:]
+                    anchor = sections[title]
+                    toc.append(f'<a class="level3" href="#{anchor}">{escape(title)}</a>')
+                    body.append(f'<h3 id="{anchor}">{escape(title)}</h3>')
+                elif line.startswith("### "):
+                    body.append(f"<h4>{escape(line[4:])}</h4>")
+                elif re.fullmatch(r"\*[^*]+\*", line):
+                    body.append(f'<p class="original-name"><em>{escape(line[1:-1])}</em></p>')
+                else:
+                    body.append(f"<p>{inline(line)}</p>")
+    body.append("</div>")
+
+
+def appendices(folder, body, toc, headings):
     def markup(text):
         return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escape(text))
 
@@ -74,10 +136,13 @@ def appendices(folder, body, toc):
         props, end, content = note.partition("\n---\n")
         if not end or "доступ: игроки" not in props.splitlines():
             raise ValueError(f"Проверьте доступ к раздатке «{title}»")
-        hand = HANDS[author]
         label = f"Приложение {number}. {title}"
         toc.append(f'<a class="level2" href="#{key}">{label}</a>')
         body.append(f'<h2 id="{key}" class="appendix">{label}</h2>')
+        if author is None:
+            player_pages(content, key, headings, body, toc)
+            continue
+        hand = HANDS[author]
         section = 0
         for block in re.split(r"\n\s*\n", content.strip()):
             if block.startswith("*Приложение к [[Путеводитель по Сплавню"):
@@ -235,7 +300,7 @@ def render(source, document, folder):
     document = re.sub(
         r'<a href="#section-\d+" aria-label="([^"]+)" class="area">', district, document
     )
-    appendices(folder, body, toc)
+    appendices(folder, body, toc, headings)
     before, rest = document.split("<article>")
     document = (
         before
@@ -244,8 +309,10 @@ def render(source, document, folder):
         + "</article>"
         + rest.split("</article>")[1]
     )
-    before, rest = document.split("<ol>")
-    document = before + "<ol>\n" + "\n".join(items) + "\n</ol>" + rest.split("</ol>", 1)[1]
+    legend_start = document.index('<dialog id="places"')
+    start = document.index("<ol>", legend_start) + len("<ol>")
+    end = document.index("</ol>", start)
+    document = document[:start] + "\n" + "\n".join(items) + "\n" + document[end:]
     start = '<nav><a class="level2" href="#start">Вольный город Сплавень</a>'
     before, rest = document.split(start)
     document = before + start + "\n".join(toc) + "</nav>" + rest.split("</nav>")[1]
