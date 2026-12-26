@@ -86,10 +86,6 @@ def player_pages(content, key, headings, body, toc):
         return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
 
     body.append(f'<div class="handout {key}">')
-    if key == "names":
-        body.append('<p>' + ' · '.join(
-            f'<a href="#{anchor}">{escape(title)}</a>' for title, anchor in sections.items()
-        ) + '</p>')
     for block in re.split(r"\n\s*\n", content.strip()):
         lines = block.splitlines()
         if block.startswith("|"):
