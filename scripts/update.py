@@ -113,6 +113,8 @@ def player_pages(content, key, headings, body, toc):
             body.append(f"</{tag}>")
         else:
             for line in lines:
+                if key == "careers" and not plain(line):
+                    continue
                 if line.startswith("## "):
                     title = line[3:]
                     anchor = sections[title]
