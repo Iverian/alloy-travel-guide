@@ -135,10 +135,13 @@ def appendices(folder, body, toc, headings):
         if not end or "доступ: игроки" not in props.splitlines():
             raise ValueError(f"Проверьте доступ к раздатке «{title}»")
         label = f"Приложение {number}. {title}"
-        toc.append(f'<a class="level2" href="#{key}">{label}</a>')
+        toc.append(
+            f'<details><summary class="level2"><a href="#{key}">{label}</a></summary>'
+        )
         body.append(f'<h2 id="{key}" class="appendix">{label}</h2>')
         if author is None:
             player_pages(content, key, headings, body, toc)
+            toc.append("</details>")
             continue
         hand = HANDS[author]
         section = 0
@@ -173,6 +176,7 @@ def appendices(folder, body, toc, headings):
                 body.append(f'<h3 id="{anchor}" class="{hand}">{name}</h3>')
             else:
                 body.append(f'<p class="{hand}">{markup(block)}</p>')
+        toc.append("</details>")
 
 
 def render(source, document, folder):

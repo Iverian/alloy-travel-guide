@@ -108,3 +108,10 @@ nav a{display:block;padding:.36em 0}
 .name-table table{width:100%}
 .name-table tr:nth-child(even){background:#21438008}
 @media(max-width:550px){.name-table table{font-size:.87em}.name-table :is(td,th){padding:.45em .25em}}
+#chapters form{z-index:1}
+nav summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;min-height:44px}
+nav summary::-webkit-details-marker{display:none}
+nav summary::after{content:"";flex:none;width:.48em;height:.48em;margin:0 16px 0 20px;border:solid #214380;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+nav details[open]>summary::after{transform:rotate(45deg)}
+nav summary:hover{color:#214380}
+nav details .level3{border-left:1px solid var(--rule);margin-left:.3em}
