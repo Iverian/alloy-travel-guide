@@ -64,6 +64,7 @@ APPENDICES = (
     ("renown", "Кто тебя знает в Сплавне", "Ренна"),
     ("careers", "Карьеры в Сплавне", None),
     ("names", "Имена для игроков", None),
+    ("cultures", "Архетипичные культуры Сплавня", None),
 )
 
 
@@ -93,9 +94,17 @@ def player_pages(content, key, headings, body, toc):
             for i, line in enumerate(lines):
                 if i == 1:
                     continue
-                tag = 'th scope="col"' if i == 0 else "td"
-                cells = [inline(c.strip()) for c in line.strip("|").split("|")]
-                row = "".join(f"<{tag}>{c}</{tag[:2]}>" for c in cells)
+                cells = [c.strip() for c in line.strip("|").split("|")]
+                if i == 0:
+                    headers = cells
+                    row = "".join(f'<th scope="col">{inline(c)}</th>' for c in cells)
+                elif key == "cultures":
+                    row = "".join(
+                        f'<td data-label="{escape(label)}">{inline(c)}</td>'
+                        for label, c in zip(headers, cells, strict=True)
+                    )
+                else:
+                    row = "".join(f"<td>{inline(c)}</td>" for c in cells)
                 body.append(f"<tr>{row}</tr>")
             body.append("</table></div>")
         elif block.startswith(("- ", "1. ")):
